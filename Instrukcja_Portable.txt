@@ -1,0 +1,35 @@
+KRONIKI STAREGO SWIATA 0.13 PORTABLE (Windows x64)
+1. Rozpakuj caly ZIP do katalogu z prawem zapisu.
+2. Uruchom START.bat. Pierwszy start pobiera oficjalny Python embeddable 3.13.9 z python.org, bez instalowania w systemie.
+3. Na pytanie o klucz Azure nacisnij Enter, aby grac z glosem lokalnym. Przegladarka otworzy http://127.0.0.1:8765/.
+4. Kolejne uruchomienia nie wymagaja pobierania Pythona. Zamknij serwer Ctrl+C.
+Jesli PowerShell blokuje skrypt, nie zmieniaj polityki bez zgody administratora. Mozesz recznie pobrac https://www.python.org/ftp/python/3.13.9/python-3.13.9-embed-amd64.zip i rozpakowac do podkatalogu python. W pliku python/python313._pth dopisz osobna linie .. i uruchom START.bat.
+Baza NPC: swiat_npc.sqlite3. Kopiuj ja po zamknieciu serwera. Stan bohaterow jest w localStorage przegladarki dla http://127.0.0.1:8765/; samo kopiowanie katalogu nie przenosi tego stanu. Nie usuwaj starej bazy ani danych przegladarki.
+Pakiet nie zawiera binariow Python; pobranie jest konieczne raz. Azure wymaga internetu i klucza. Gra jest niezmieniona wzgledem 0.13.
+
+REV4: Kelnerka ma ukrytą kartę NPC, pamięć podsłuchanych wypowiedzi i przygotowuje przejęcie zlecenia. Dalsza rywalizacja fabularna nie jest jeszcze aktywna.
+
+REV5: Karczmarz, handel, zadanie kota. Polecenia: pytam karczmarza o problemy; szukam kota; oddaję kota; kupuję eliksir; wypijam eliksir; pokaż ekwipunek.
+
+Wersja 0.15: kupuję 4 piwa / wypijam 4 piwa / kupuję wino / wypijam wino.
+Każde rozpoczęte 100 ml: -10 WW, US, I. Do 100 ml włącznie +2 SW i Charyzma.
+Alkohol resetuje się przy zmianie dnia lub utracie przytomności. Towarzysze chronią śpiącego przez 12 tur. Samotny bohater losuje K100. W celi: czekam na zwolnienie. W labiryncie: rozejrzyj się, kierunki, atak. Dług: spłacam dług. Wino 4 pensy. Trupa ma wstępne karty, bez pełnej AI. Test Wt przeciw truciznom pozostaje do ustalenia.
+
+REV2: Kelnerka na przemian przy bohaterze i szynkwasie. Polecenie: Co widzisz? (bez uplywu tury).
+
+REV3: Konsola klasyczna Windows jest ukrywana po uruchomieniu przegladarki. Serwer konczy prace po 35 sekundach bez heartbeat (odswiezenie strony nie zamyka serwera). Dialogi: >25 rozmowa, 15-25 odmowa, <15 atak. Obraza -12, przeprosiny/podziekowanie +5.
+
+
+FIX START: Instalator nie uzywa PowerShell. Wymaga curl.exe i tar.exe (Windows 10/11). Przy bledzie pobierania lub rozpakowywania sprawdz komunikat, zmien nazwe python.tmp jesli istnieje i ponow probe. Uszkodzone archiwum Python usun lub pobierz ponownie. Na komputerze zarzadzanym stosuj zasady administratora.
+
+REV5: Menu narracji po START.bat: 1 lokalny, 2 Azure Marek, 3 Azure Zofia, 4 Azure Agnieszka, 5 bez glosu. Azure wymaga klucza i regionu zasobu Speech oraz internetu. Klucz nie jest zapisywany. Przy bledzie syntezy gra korzysta z glosu systemowego.
+
+=== 0.16.1: nowe silniki ===
+6 Google: klucz API projektu z wlaczonym Cloud Text-to-Speech i rozliczeniami.
+7 Polly: AWS access key, secret, opcjonalny session token, region; uprawnienie polly:SynthesizeSpeech. Glosy standard Jan/Ewa.
+8 ElevenLabs: klucz API oraz ID glosow meskiego, kobiecego i soltysa. Model multilingual v2.
+9 Piper: osobno pobrany piper.exe wraz z bibliotekami i polskim modelem .onnx oraz .onnx.json. Obslugiwany klasyczny interfejs CLI Piper. Bez Internetu po instalacji.
+Dane logowania w pamieci procesu; nie sa zapisywane przez gre. Chmura otrzymuje tekst narracji i moze naliczac oplaty. Przy bledzie syntezy gra wraca do glosu lokalnego dla wypowiedzi. Zmiana dostawcy wymaga ponownego uruchomienia. Polly nie stosuje obecnie tempa i barwy; Piper stosuje tempo, ElevenLabs tempo i wybrany glos. Barwa nie gwarantuje chrypki. Glosy Azure, Google, Polly maja ustalone profile.
+Historia: HISTORIA_ZMIAN.md. Testy polaczen z dostawcami i Windows nie zostaly wykonane.
+
+0.16.3: Poziom co 100 lacznych PD, 5 rozwinięć na poziom. Cecha +1: 25 PD; umiejetnosci jak dotychczas. Narzedzia na ekranie glownym.

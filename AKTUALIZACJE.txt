@@ -1,0 +1,4 @@
+Pierwsza instalacja: zamknij grę, rozpakuj pełny ZIP do dotychczasowego katalogu gry, zastąp pliki. Uruchom START.bat. Nie usuwaj bazy SQLite ani danych przeglądarki.
+Kolejne wydania: umieść jeden ZIP aktualizacji (z UPDATE.json) w updt i uruchom START.bat. Nie rozpakowuj ZIP. Po sukcesie ZIP zostanie usunięty. Po błędzie pozostaje do diagnozy, gra nie startuje. Kopie poprzednich plików są w backup_*. Używaj wyłącznie zaufanych pakietów.
+
+Naprawa 0.16.6: dla wersji 0.16.4 lub 0.16.5 wybierz ZIP aktualizacji zgodny z VERSION.txt. Usuń z updt stary pakiet przed skopiowaniem nowego. Pełny ZIP rozpakuj do istniejącego katalogu, po wykonaniu kopii zapasowej. Zachowaj bazę i profil przeglądarki; używaj adresu http://127.0.0.1:8765/.

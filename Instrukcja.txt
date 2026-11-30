@@ -1,0 +1,5 @@
+Uruchom START.bat po rozpakowaniu. Wymagany Python 3. Azure opcjonalne: podaj klucz i region. Bez klucza działa głos systemowy. Głos sołtysa: Marek z obniżoną barwą i tempem. Możesz też otworzyć HTML bezpośrednio.
+
+Sołtys: ściszony głos (45% Azure, 44% lokalnie), naturalne pauzy bez dodatkowych przerw między zdaniami.
+
+v0.13: uruchamiaj przez START.bat. Serwer tworzy swiat_npc.sqlite3. Zachowaj bazę wraz z zapisem kampanii. NPC rozwija się w czasie tur, nie w czasie rzeczywistym. Agent regułowy, bez LLM. Sam HTML nie obsługuje NPC.
